@@ -1,0 +1,13 @@
+services:
+  api:
+    build:
+      context: .
+      args:
+        # 默认走清华源，不设代理。若要用 VPN，见 .env.example
+        PIP_INDEX_URL: https://pypi.tuna.tsinghua.edu.cn/simple
+        HTTP_PROXY: ${HTTP_PROXY:-}
+        HTTPS_PROXY: ${HTTPS_PROXY:-}
+    ports:
+      - "8080:8000"
+    # volumes:
+    #   - ./weights/best.pt:/app/weights/best.pt:ro

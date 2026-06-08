@@ -21,7 +21,7 @@ def get_model() -> YOLO:
 
 def predict_image(image_bytes: bytes, conf: float = 0.25) -> tuple[list[dict], dict[str, int]]:
     image = Image.open(io.BytesIO(image_bytes)).convert("RGB")
-    results = get_model().predict(source=image, conf=conf, verbose=False)
+    results = get_model().predict(source=image, conf=conf, device="cpu", verbose=False)
     result = results[0]
 
     detections: list[dict] = []
