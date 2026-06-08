@@ -1,6 +1,8 @@
 from contextlib import asynccontextmanager
+from pathlib import Path
 
 from fastapi import FastAPI, File, HTTPException, Query, UploadFile
+from fastapi.staticfiles import StaticFiles
 
 from app.model import CLASS_NAMES, WEIGHTS_PATH, get_model, predict_image
 from app.schemas import DetectResponse, DetectSummary, HealthResponse
@@ -54,3 +56,7 @@ async def detect(
         detections=detections,
         summary=DetectSummary(**summary),
     )
+
+
+STATIC_DIR = Path(__file__).resolve().parent.parent / "static"
+app.mount("/", StaticFiles(directory=str(STATIC_DIR), html=True), name="static")
