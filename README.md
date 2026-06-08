@@ -111,26 +111,8 @@ helmet-detection-demo/
 └── requirements.txt
 ```
 
-## 发布 GitHub 时怎么做
-
-| 文件 | 是否提交 git | 说明 |
-|------|--------------|------|
-| 代码、`Dockerfile`、`README` | ✅ 提交 | 仓库主体 |
-| `best.pt` | ❌ **不提交** | 打 Release 附件上传 |
-| `.internal/` 教程 | ❌ 不提交 | 留在大仓 `helmet_train` 即可 |
-
-**Release 步骤（一次性）**：
-
-1. `git tag v0.1.0 && git push origin v0.1.0`
-2. GitHub → Releases → Draft new release → 附上 `weights/best.pt`
-3. 把 README 里 `emmaswamn` 和 Release 链接换成真实地址
-
 ## 技术栈
 
 - [Ultralytics YOLO](https://github.com/ultralytics/ultralytics) · [FastAPI](https://fastapi.tiangolo.com/)
 - 推理设备：Docker 镜像内 **CPU**（分享友好）；本机有 GPU 可直跑 `.venv`
 
-## License
-
-本 Demo 代码可按你的意愿选择许可证。  
-依赖 [Ultralytics](https://github.com/ultralytics/ultralytics) 为 **AGPL-3.0**；若对外提供网络服务，请了解相应义务。
