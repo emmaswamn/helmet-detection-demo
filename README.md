@@ -13,7 +13,7 @@ FastAPI 上传推理 + 单页 Canvas 画框，Docker 一键部署。
 **前置**：安装 [Docker](https://docs.docker.com/get-docker/) + Docker Compose。
 
 ```bash
-git clone https://github.com/<你的用户名>/helmet-detection-demo.git
+git clone https://github.com/emmaswamn/helmet-detection-demo.git
 cd helmet-detection-demo
 
 # 1. 下载权重（见下方「权重获取」）
@@ -39,13 +39,13 @@ curl -s http://localhost:8080/health
 
 ### 方式 A · GitHub Release（推荐给访客）
 
-1. 打开本仓库 [Releases](https://github.com/<你的用户名>/helmet-detection-demo/releases)
+1. 打开本仓库 [Releases](https://github.com/emmaswamn/helmet-detection-demo/releases)
 2. 下载 `best.pt` 到 `weights/` 目录
 
 ```bash
 mkdir -p weights
 wget -O weights/best.pt \
-  https://github.com/<你的用户名>/helmet-detection-demo/releases/download/v0.1.0/best.pt
+  https://github.com/emmaswamn/helmet-detection-demo/releases/download/v0.1.0/best.pt
 ```
 
 ### 方式 B · 自行训练
@@ -123,7 +123,7 @@ helmet-detection-demo/
 
 1. `git tag v0.1.0 && git push origin v0.1.0`
 2. GitHub → Releases → Draft new release → 附上 `weights/best.pt`
-3. 把 README 里 `<你的用户名>` 和 Release 链接换成真实地址
+3. 把 README 里 `emmaswamn` 和 Release 链接换成真实地址
 
 ## 技术栈
 
